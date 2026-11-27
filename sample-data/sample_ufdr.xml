@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ufdr>
+  <contacts>
+    <contact><name>Marta Klein</name><phone>+49 1512 3456789</phone><is_deleted>false</is_deleted></contact>
+  </contacts>
+  <messages>
+    <message><sender>Suspect</sender><receiver>+49 1512 3456789</receiver><body>Transfer done, wallet 0x71C7656EC7ab88b098defB751B7401B5f6d8976F</body><timestamp>2026-11-23T10:00:00</timestamp><is_deleted>false</is_deleted></message>
+  </messages>
+  <calls>
+    <call><caller>+49 1512 3456789</caller><receiver>Suspect</receiver><duration>120</duration><call_time>2026-11-23T10:05:00</call_time><is_deleted>false</is_deleted></call>
+  </calls>
+  <locations>
+    <location><latitude>12.97</latitude><longitude>77.59</longitude><timestamp>2026-11-23T09:00:00</timestamp></location>
+  </locations>
+</ufdr>

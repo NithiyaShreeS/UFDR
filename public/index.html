@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Based UFDR Analysis Tool | Forensic Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="lib/chart.umd.js"></script>
+    <script src="lib/cytoscape.min.js"></script>
+    <script src="lib/jspdf.umd.min.js"></script>
+    <script>
+    // On-screen diagnostics: shows why the dashboard did not start (no DevTools needed)
+    (function () {
+        var msgs = [];
+        function show() {
+            var el = document.getElementById('page-content');
+            if (!el) return;
+            var box = document.getElementById('diag-box');
+            if (!box) { box = document.createElement('pre'); box.id = 'diag-box';
+                box.style.cssText = 'padding:1.5rem;color:#f87171;white-space:pre-wrap;font-size:14px';
+                el.appendChild(box); }
+            box.textContent = 'STARTUP PROBLEM - please send this text:\n' + msgs.join('\n');
+        }
+        window.addEventListener('error', function (e) {
+            var t = e.target;
+            if (t && t.tagName === 'SCRIPT') msgs.push('Script failed to load: ' + t.src);
+            else msgs.push('JS error: ' + e.message + ' (' + (e.filename || '') + ':' + e.lineno + ')');
+            show();
+        }, true);
+        window.addEventListener('unhandledrejection', function (e) {
+            msgs.push('Promise error: ' + (e.reason && e.reason.message || e.reason)); show();
+        });
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                var el = document.getElementById('page-content');
+                if (el && /Loading dashboard/.test(el.textContent)) {
+                    msgs.push('Dashboard never started. typeof initApp=' + (typeof initApp) +
+                        ', token=' + (localStorage.getItem('token') ? 'present' : 'missing') +
+                        ', typeof Chart=' + (typeof Chart) + ', url=' + location.href);
+                    show();
+                }
+            }, 2500);
+        });
+    })();
+    </script>
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="pulse"></span>
+                    <h1>UFDR ANALYZER</h1>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-page="dashboard"><i class="icon-dashboard"></i> Dashboard</li>
+                <li data-page="cases"><i class="icon-case"></i> Past Cases</li>
+                <li data-page="upload"><i class="icon-upload"></i> Upload UFDR</li>
+                <li data-page="messages"><i class="icon-msg"></i> Messages</li>
+                <li data-page="calls"><i class="icon-call"></i> Calls</li>
+                <li data-page="contacts"><i class="icon-contact"></i> Contacts</li>
+                <li data-page="search"><i class="icon-search"></i> Search</li>
+                <li data-page="ai-assistant"><i class="icon-ai"></i> AI Assistant</li>
+                <li data-page="graph"><i class="icon-graph"></i> Relationship Graph</li>
+                <li data-page="timeline"><i class="icon-timeline"></i> Timeline</li>
+                <li data-page="deleted"><i class="icon-trash"></i> Deleted Records</li>
+                <li data-page="reports"><i class="icon-report"></i> Reports</li>
+                <li data-page="settings"><i class="icon-settings"></i> Settings</li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <span class="user-role">Investigator</span>
+                    <span class="user-name">Admin</span>
+                </div>
+                <button id="logout-btn">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-bar">
+                    <input type="text" placeholder="Global search for evidence...">
+                </div>
+                <button class="case-badge" id="case-badge" title="Switch or review cases">📁 Loading case...</button>
+                <div class="system-status">
+                    <span class="status-indicator online"></span> System Online
+                </div>
+            </header>
+
+            <section id="page-content" class="fade-in">
+                <p style="padding:2rem;color:#94a3b8">Loading dashboard...</p>
+            </section>
+        </main>
+    </div>
+
+    <!-- Login Overlay -->
+    <div id="login-overlay" class="overlay hidden">
+        <div class="login-card">
+            <svg class="shield" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M32 4 8 14v16c0 15 10 26 24 30 14-4 24-15 24-30V14L32 4z" fill="none" stroke="#00d2ff" stroke-width="3"/><circle cx="30" cy="30" r="8" fill="none" stroke="#00d2ff" stroke-width="3"/><path d="m36 36 8 8" stroke="#00d2ff" stroke-width="3" stroke-linecap="round"/></svg>
+            <h2>INVESTIGATOR LOGIN</h2>
+            <p>Digital Forensic Authorization Required</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="pw-wrap"><input type="password" id="password" required><button type="button" id="pw-toggle" aria-label="Show password">👁</button></div>
+                </div>
+                <button type="submit">LOGIN</button>
+            </form>
+            <div id="login-error" class="error-msg"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/features.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

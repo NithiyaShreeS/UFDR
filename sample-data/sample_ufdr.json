@@ -1,0 +1,20 @@
+{
+  "contacts": [
+    {"name": "Alex Mercer", "phone": "+44 7700 900123", "is_deleted": false},
+    {"name": "Deepa Nair", "phone": "+91 98450 11122", "is_deleted": false},
+    {"name": "Unknown Burner", "phone": "+971 50 123 4567", "is_deleted": true}
+  ],
+  "messages": [
+    {"sender": "Suspect", "receiver": "+44 7700 900123", "message": "Send the BTC to 1BoatSLRHtKNngkdXEeobR76b53LETtpyT tonight", "timestamp": "2026-11-20T21:15:00", "is_deleted": false},
+    {"sender": "+971 50 123 4567", "receiver": "Suspect", "message": "Wire the cash, contact me at burner@mail.com", "timestamp": "2026-11-21T09:02:00", "is_deleted": true},
+    {"sender": "+91 98450 11122", "receiver": "Suspect", "message": "Are we meeting tomorrow?", "timestamp": "2026-11-22T18:40:00", "is_deleted": false}
+  ],
+  "calls": [
+    {"caller": "Suspect", "receiver": "+44 7700 900123", "duration": 312, "call_time": "2026-11-20T21:30:00", "is_deleted": false},
+    {"caller": "+971 50 123 4567", "receiver": "Suspect", "duration": 45, "call_time": "2026-11-21T09:10:00", "is_deleted": true}
+  ],
+  "locations": [
+    {"latitude": 12.9716, "longitude": 77.5946, "timestamp": "2026-11-20T20:00:00"},
+    {"latitude": 12.9352, "longitude": 77.6245, "timestamp": "2026-11-21T08:30:00"}
+  ]
+}
